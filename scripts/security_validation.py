@@ -244,7 +244,7 @@ class SecurityValidator:
         if pyproject.exists():
             content = pyproject.read_text()
 
-            security_tools = ["bandit", "safety", "pip-audit"]
+            security_tools = ["bandit", "pip-audit"]
             for tool in security_tools:
                 if tool not in content:
                     self.add_warning("dependency_security", f"Security tool {tool} not configured", str(pyproject))

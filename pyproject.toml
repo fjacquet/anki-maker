@@ -80,7 +80,6 @@ dev = [
     "ruff>=0.1.0",
     "mypy>=1.17.1",
     "bandit>=1.8.6",
-    "safety>=3.2.4",
     "pip-audit>=2.9.0",
 
     # SBOM generation (fjacquet/ci `make sbom` -> cyclonedx-py)
@@ -187,11 +186,6 @@ exclude_dirs = ["tests", "venv", ".venv"]
 skips = ["B101", "B601"]
 
 [tool.uv]
-override-dependencies = [
-    "filelock>=4.2.1,<5",  # litellm caps filelock<4 (as does safety, dev); 4.2.1 fixes GHSA-v4x8-3wr5-3wq8,
-                           # GHSA-9vhv-jxww-xfm5, GHSA-567q-5qvw-pf92. Dependents use FileLock, SoftFileLock,
-                           # BaseFileLock, Timeout only. Drop once litellm allows filelock>=4.2.1.
-]
 package = true
 
 
